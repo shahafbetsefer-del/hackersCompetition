@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האקרים: בנק הסופגניות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a playful cyber contest for 10-year-olds: exciting, clear, fair.
+   IDEA: a hacker's command desk beside a sweet, slightly careless bank website shown in a pretend browser.
+   PICTURE: the pretend browser holding the Donut Bank site is the picture; the teacher gets a live referee board.
+   COLOUR and TYPE: night navy desk, gold for black hats, sky blue for white hats, donut pink inside the bank site; Secular One titles, Rubik text (Arial offline).
+   LAYOUT: start screen, then browser beside a mission panel; teacher board with tabs for control, scoreboard, rules, print and wrap-up. */
+:root{color-scheme:dark;--bg:#0f1634;--bg2:#18224a;--card:#1e2a58;--line:#34437e;--ink:#fdf6e3;--soft:#c3cbea;--gold:#f6c343;--sky:#7cc8ff;--coral:#ff8a80;--green:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Secular One',Rubik,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 18px;font-weight:700;background:var(--bg2);color:var(--ink);border:2px solid var(--line)}
+button.gold{background:var(--gold);border-color:var(--gold);color:#1b1f3b}
+button.sky{background:var(--sky);border-color:var(--sky);color:#10203a}
+button.red{background:var(--coral);border-color:var(--coral);color:#3a1010}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;font-size:17px}
+.hide{display:none!important}
+.wrap{max-width:1320px;margin:0 auto;padding:20px max(3vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.start{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#2a3570,var(--bg) 70%)}
+.start .box{width:min(760px,100%);text-align:center}
+.start h1{font-size:clamp(38px,6vw,64px);color:var(--gold)}
+.start p.lead{color:var(--soft);margin:12px auto 28px;max-width:34em}
+.hats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hat{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px;text-align:center;color:var(--ink)}
+.hat:hover{border-color:var(--gold)}
+.hat h2{font-size:28px;margin:10px 0 6px}
+.hat p{margin:0;color:var(--soft);font-weight:400}
+.hat svg{width:96px;height:64px}
+.stepbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;margin-top:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.err{color:var(--coral);font-weight:700;min-height:26px;margin:8px 0 0}
+@media(max-width:600px){.hats{grid-template-columns:1fr}}
+</style>
+<section class="start" id="startScreen">
+<div class="box">
+<h1>מבצע בנק הסופגניות</h1>
+<p class="lead">תחרות האקרים: הכובעים השחורים פורצים לבנק, והכובעים הלבנים מגלים את החורים ומדווחים עליהם כדי לסגור אותם. מי יהיה מהיר יותר?</p>
+<div id="s1">
+<div class="row"><button class="gold" id="goTeam">מחשב של קבוצה</button><button id="goTeacher">מחשב המורה</button></div>
+</div>
+<div id="s2" class="stepbox hide">
+<h2 style="font-size:28px">באיזה סבב אנחנו?</h2>
+<div class="row" style="margin-top:16px"><button class="gold" data-round="1">סבב 1: האתר של הבנק</button><button class="gold" data-round="2">סבב 2: המערכת הפנימית</button></div>
+<div id="r2code" class="hide" style="margin-top:16px"><p style="margin:0 0 8px">לסבב 2 צריך קוד מהמורה:</p><div class="row"><input id="r2in" inputmode="numeric" aria-label="קוד סבב 2"><button class="gold" id="r2ok">אישור</button></div></div>
+<p class="err" id="s2err"></p>
+</div>
+<div id="s3" class="stepbox hide">
+<h2 style="font-size:28px">מה התפקיד שלכם בסבב הזה?</h2>
+<div class="hats" style="margin-top:16px">
+<button class="hat" data-role="black"><svg viewBox="0 0 96 64" aria-hidden="true"><path d="M8 50h80c0 6-80 6-80 0z" fill="#111"/><path d="M26 50c0-30 8-40 22-40s22 10 22 40z" fill="#222" stroke="#f6c343" stroke-width="2"/><rect x="26" y="40" width="44" height="6" fill="#f6c343"/></svg><h2>כובעים שחורים</h2><p>פורצים לבנק ואוספים דגלים</p></button>
+<button class="hat" data-role="white"><svg viewBox="0 0 96 64" aria-hidden="true"><path d="M8 50h80c0 6-80 6-80 0z" fill="#e8f2ff"/><path d="M26 50c0-30 8-40 22-40s22 10 22 40z" fill="#fff" stroke="#7cc8ff" stroke-width="2"/><rect x="26" y="40" width="44" height="6" fill="#7cc8ff"/></svg><h2>כובעים לבנים</h2><p>מגלים חורים, מדווחים וסוגרים אותם</p></button>
+</div>
+</div>
+<div id="sT" class="stepbox hide">
+<h2 style="font-size:28px">כניסת מורה</h2>
+<div class="row" style="margin-top:14px"><input id="tin" type="password" inputmode="numeric" aria-label="קוד מורה"><button class="gold" id="tok">כניסה</button></div>
+<p class="err" id="terr"></p>
+</div>
+</div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:960px){.team{grid-template-columns:1fr}}
+.browser{background:#e9e3ef;border-radius:16px;overflow:hidden;border:3px solid #3b2f55;box-shadow:0 12px 40px #0008}
+.bar{display:flex;gap:8px;align-items:center;padding:10px;background:#d9d1e4;flex-wrap:wrap}
+.bar button{background:#fff;color:#2a2140;border:2px solid #b7a9cc;min-height:40px;padding:4px 12px}
+.addr{flex:1 1 240px;direction:ltr;text-align:left;background:#fff;color:#2a2140;border:2px solid #b7a9cc;border-radius:999px;padding:6px 16px;min-height:40px;font-family:Consolas,monospace;font-size:16px}
+.view{background:#ffffff;color:#3b2433;min-height:560px;padding:26px 30px}
+.pop{position:relative}
+.histbox{position:absolute;top:58px;left:10px;width:min(420px,90%);background:#fff;color:#2a2140;border:2px solid #b7a9cc;border-radius:14px;padding:12px;z-index:5;box-shadow:0 10px 30px #0005}
+.histbox a{display:block;padding:8px 10px;border-radius:8px;color:#2a2140;text-decoration:none;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:14px}
+.histbox a:hover{background:#efe8f7}
+.histbox .t{direction:rtl;text-align:right;font-family:Rubik,Arial,sans-serif;font-size:13px;color:#7a6b90;display:block}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.panel.black{border-color:var(--gold)}.panel.white{border-color:var(--sky)}
+.panel h2{font-size:28px;margin-bottom:8px}
+.panel ul{padding-inline-start:20px;margin:8px 0 14px}
+.panel li{margin-bottom:6px}
+.panel textarea{width:100%;min-height:150px;resize:vertical}
+.chip{display:inline-block;border-radius:999px;padding:3px 14px;font-weight:700;font-size:15px;color:#1b1f3b}
+.chip.b{background:var(--gold)}.chip.w{background:var(--sky)}
+.tiny{font-size:14px;color:var(--soft)}
+</style>
+<section id="teamScreen" class="hide wrap">
+<div class="team">
+<div class="pop">
+<div class="browser">
+<div class="bar">
+<button id="bBack" aria-label="חזרה">→ חזרה</button>
+<button id="bHome" aria-label="דף הבית">בית</button>
+<input class="addr" id="addr" aria-label="שורת הכתובת" spellcheck="false" autocomplete="off">
+<button id="bGo">סע</button>
+<button id="bSrc">קוד מקור</button>
+<button id="bHist">היסטוריה</button>
+</div>
+<div class="view" id="view"></div>
+</div>
+<div class="histbox hide" id="hist"></div>
+</div>
+<aside class="panel" id="rolePanel"></aside>
+</div>
+</section>
+
+<style>
+/* the bank website inside the pretend browser */
+.view h1{font-size:40px;color:#d6457a}
+.view h2{font-size:28px;color:#8a2c55;margin:18px 0 8px}
+.view p{margin:0 0 12px}
+.view a{color:#b8336a;font-weight:700;cursor:pointer}
+.snav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0 16px;border-bottom:3px dotted #f2b6cb;margin-bottom:18px}
+.snav a{text-decoration:none}
+.shero{background:linear-gradient(135deg,#ffe0ec,#fff4d6);border-radius:18px;padding:22px;margin-bottom:16px;display:flex;gap:18px;align-items:center}
+.shero svg{width:120px;flex:none}
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.scard{background:#fff5f9;border:2px solid #f6c9da;border-radius:14px;padding:14px}
+.sform{display:grid;gap:10px;max-width:380px;background:#fff5f9;border:2px solid #f6c9da;border-radius:16px;padding:18px;margin:10px 0}
+.sform input{background:#fff;color:#3b2433;border-color:#e7a9c0}
+.sform button{background:#d6457a;color:#fff;border-color:#d6457a}
+.smsg{font-weight:700;color:#b3261e;min-height:24px}
+.sfile{font-family:Consolas,monospace;background:#faf7fc;border:2px solid #e5dcef;border-radius:12px;padding:16px;white-space:pre-wrap;direction:rtl}
+.sflag{background:#1b1f3b;color:#f6c343;border-radius:18px;padding:22px;text-align:center;margin:16px 0}
+.sflag b{display:block;font-size:34px;letter-spacing:1px;margin:6px 0}
+.slist a{display:block;padding:8px 0;font-family:Consolas,monospace;direction:ltr;text-align:right}
+pre.src{direction:ltr;text-align:left;white-space:pre-wrap;font-size:14px;background:#1d1b26;color:#d9d4f0;border-radius:12px;padding:16px;margin:0}
+pre.src .cm{color:#7fd88f}
+.small{font-size:14px;color:#8a7380}
+</style>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1f3b}
+.thead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.thead h1{font-size:34px;color:var(--gold)}
+.clock{font:700 40px/1 Rubik,Arial,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:10px 18px;direction:ltr}
+.clock.low{color:var(--coral);border-color:var(--coral)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.sc{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sc.b{border-color:var(--gold)}.sc.w{border-color:var(--sky)}
+.sc .n{font:700 48px/1 Rubik,Arial,sans-serif}
+.sc input{width:150px;font-weight:700}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}
+@media(max-width:900px){.ctl{grid-template-columns:1fr}.score{grid-template-columns:1fr}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:18px}
+.box h2{font-size:24px;margin-bottom:10px}
+.hole{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hole.ex{border-color:var(--gold)}.hole.pa{border-color:var(--sky)}
+.hole h3{font-size:21px}
+.st{font-weight:700;font-size:15px}
+.hole details{margin:8px 0}
+.hole summary{cursor:pointer;color:var(--soft);min-height:32px}
+.key{font-size:15px;color:var(--soft)}
+.key b{color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}
+.checks label{display:flex;gap:6px;align-items:center;min-height:36px}
+.checks input{width:22px;height:22px;min-height:0}
+.log{max-height:260px;overflow:auto;font-size:15px;color:var(--soft);margin:0;padding-inline-start:18px}
+.fb{font-weight:700;min-height:28px;margin:10px 0 0}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--coral)}
+.big{font-size:clamp(20px,2.4vw,28px)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-radius:18px;padding:18px 12px;text-align:center;background:var(--bg2);border:3px solid var(--line);font-weight:700}
+.tile.ex{border-color:var(--gold);color:var(--gold)}.tile.pa{border-color:var(--sky);color:var(--sky)}
+.tile .num{font:700 36px/1 Rubik,Arial,sans-serif;display:block;margin-bottom:6px;color:var(--ink)}
+.rules li{margin-bottom:12px}
+.form{border:2px dashed #999;border-radius:12px;padding:16px;margin-bottom:16px;color:#111;background:#fff}
+.form h3{color:#111;font-size:22px;margin-bottom:8px}
+.form .ln{border-bottom:1px solid #777;height:34px}
+.form p{margin:10px 0 2px;font-weight:700}
+table.t{width:100%;border-collapse:collapse}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}
+@media print{body{background:#fff}body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;inset:0 0 auto 0}.form{break-inside:avoid}}
+</style>
+<section id="teacherScreen" class="hide wrap">
+<div class="thead">
+<h1>לוח המורה</h1>
+<div class="row"><span class="tiny">סבב:</span><button id="tr1">סבב 1</button><button id="tr2">סבב 2</button></div>
+<div class="row"><div class="clock" id="clock">18:00</div><button class="gold" id="cStart">הפעלה</button><button id="cReset">איפוס שעון</button><input id="cMin" type="number" min="1" max="60" value="18" style="width:84px" aria-label="דקות לסבב"></div>
+</div>
+<div class="tabs" role="tablist" id="ttabs">
+<button data-tab="ctl" aria-selected="true">בקרה</button>
+<button data-tab="board">לוח תוצאות (להקרנה)</button>
+<button data-tab="rules">חוקים (להקרנה)</button>
+<button data-tab="print">טפסים להדפסה</button>
+<button data-tab="wrap">סיכום ושיחה</button>
+</div>
+<div id="tabArea"></div>
+</section>
+
+<script>
+{
+const DATA=JSON.parse(decodeURIComponent(escape(atob("eyJob2xlcyI6IFt7ImlkIjogMSwgInJvdW5kIjogMSwgIm5hbWUiOiAi16HXmdeh157XlCDXkdeY16fXodeYINeg16HXqteoIiwgIndoZXJlIjogItei157XldeTINeU15HXmdeqLCDXkdeq15fXqteZ16og15TXk9ejOiDXntep16TXmCDXkdem15HXoiDXnNeR158g16LXnCDXqNen16Ig15zXkdefLiIsICJob3ciOiAi15HXldeX16jXmdedINeQ16og15vXnCDXlNeY16fXodeYIChDdHJsK0EpINeQ15Ug157XpteZ16bXmdedINeR16fXldeTINeU157Xp9eV16guINee15XXpteQ15nXnTog16fXptek16o3Ny4g16DXm9eg16HXmdedINeR15vXoNeZ16HXqiDXoteV15HXk9eZ1506INeT16DXmSAvINen16bXpNeqNzcuIiwgImZpeCI6ICLXnNeQINeb15XXqteR15nXnSDXodeZ16HXnteQ15XXqiDXkdeQ16rXqCDXkdeb15zXnCwg15LXnSDXnNeQINe0157Xldeh16rXqNeV16rXtC4iLCAibGVzc29uIjogItee15Qg16nXnteV16TXmdeiINeR15DXqteoLCDXm9ecINeQ15fXkyDXmdeb15XXnCDXnNee16bXldeQLiIsICJmbGFnIjogIteT15LXnC3XqNeZ15HXlC0zMTQifSwgeyJpZCI6IDIsICJyb3VuZCI6IDEsICJuYW1lIjogItek16rXpyDXk9eR15nXpyDXkdeq157Xldeg15QiLCAid2hlcmUiOiAi16LXnteV15Mg17TXkNeV15PXldeq17Q6INeR16rXnteV16DXqiDXlNee16nXqNeTINeZ16kg16TXqtenINem15TXldeRINei15wg15TXnteh15og16nXnCDXqNeV16DXmdeqLiIsICJob3ciOiAi16fXldeo15DXmdedINeQ16og15TXpNeq16c6INeV16jXkzIwMjQuINeg15vXoNeh15nXnTog16jXldeg15nXqiAvINeV16jXkzIwMjQuIiwgImZpeCI6ICLXnNeQINeb15XXqteR15nXnSDXodeZ16HXnteQ15XXqiDXotecINek16rXp9eZ150sINeV15HXldeT16fXmdedINeb15wg16rXnteV16DXlCDXnNek16DXmSDXqdee16TXqNeh157XmdedINeQ15XXqteULiIsICJsZXNzb24iOiAi15zXkCDXnteT15HXmden15nXnSDXodeZ16HXnteQ15XXqiDXotecINeU157XodeaINeV15zXkCDXntem15zXnteZ150g15DXldeq158uIiwgImZsYWciOiAi15PXktecLdeQ15HXp9eULTUyNyJ9LCB7ImlkIjogMywgInJvdW5kIjogMSwgIm5hbWUiOiAi16nXmdeq15XXoyDXmdeq16gg15XXqdeQ15zXqiDXkNeR15jXl9eUIiwgIndoZXJlIjogIteU15HXnNeV15Ig16nXnCDXnteZ16jXkSAo16nXnSDXlNeb15zXkTog16nXlden15UpICsg17TXqdeb15fXqteZINeh15nXodee15TXtCDXkdeb16DXmdeh16og16LXldeR15PXmdedLiIsICJob3ciOiAi15HXqdeX15bXldeoINeh15nXodee15Qg15vXldeq15HXmdedINee15nXqNeRLiDXnNep15DXnNeUINe0157XlCDXqdedINeX15nXmdeqINeU157Xl9ee15Mg16nXnNeaP9e0INei15XXoNeZ150g16nXlden15UuIiwgImZpeCI6ICLXqdeQ15zXqiDXkNeR15jXl9eUINec15Ag16bXqNeZ15vXlCDXnNeU15nXldeqINei15wg157XqdeU15Ug16nXm9eq15XXkSDXkdeo16nXqi4g16LXk9eZ16Mg15zXkCDXnNek16jXodedINek16jXmNeZ150g15DXmdep15nXmdedLiIsICJsZXNzb24iOiAi15zXkCDXntep16rXpNeZ150g15HXqNep16og16TXqNeY15nXnSDXqdee16nXntep15nXnSDXnNep15fXlteV16gg16HXmdeh157XlC4iLCAiZmxhZyI6ICLXk9eS15wt16nXlden15UtOTAyIn0sIHsiaWQiOiA0LCAicm91bmQiOiAxLCAibmFtZSI6ICLXlNem16TXoNeUINeX15zXqdeUICjXpteV16TXnyDXp9eZ16HXqCkiLCAid2hlcmUiOiAi157Xodee15vXmdedIOKGkCB2YXVsdF9zZWNyZXQudHh0OiDXlNen15XXkyDXnteV16bXpNefINeR16bXldek158g16fXmdeh16guIiwgImhvdyI6ICLXntek16LXoNeX15nXnSAoMyDXkNeV16rXmdeV16og15DXl9eV16jXlCk6INe016fXldeTINeU15vXodek16og16nXkdeiINep15zXldepINeq16nXote0LiDXkdeT16Mg15TXm9eh16TXqiDXnten15zXmdeT15nXnSA3MzkuIiwgImZpeCI6ICLXpteV16TXnyDXntek15XXqNeh150g15TXldeQINec15Ag15TXkteg15Qg15DXnteZ16rXmdeqLiDXnNeQINep15XXnteo15nXnSDXkNeqINeU16fXldeTINeR16fXldeR16Ug16TXqteV15csINeV157Xqdeq157XqdeZ150g15HXlNem16TXoNeUINeX15bXp9eULiIsICJsZXNzb24iOiAi16bXldek158g16fXmdeh16gg15bXlCDXm9eZ16Mg15zXntep15fXpywg15zXkCDXnNep157Xmdeo15Qg16LXnCDXodeV15PXldeqINeQ157Xmdeq15nXmdedLiIsICJmbGFnIjogIteT15LXnC3XnteY15HXoi0xNjUifSwgeyJpZCI6IDUsICJyb3VuZCI6IDEsICJuYW1lIjogIten15XXkdelINeS15nXkdeV15kg15nXqdefINep16DXqdeb15ciLCAid2hlcmUiOiAi157Xodee15vXmdedIOKGkCBiYWNrdXBfb2xkLnR4dDog16nXnSDXntep16rXntepINeV16HXmdeh157XlCDXnta+MjAxOS4iLCAiaG93IjogIteg15vXoNeh15nXnSDXkdeb16DXmdeh16og16LXldeR15PXmdedOiDXmdeV16HXmSAvINep15XXnteoMTIzLiIsICJmaXgiOiAi157XldeX16fXmdedINen15HXpteZ150g15nXqdeg15nXnSwg15zXkCDXqdeV157XqNeZ150g15HXlNedINeh15nXodee15DXldeqLCDXldee15fXnNeZ16TXmdedINeh15nXodee15DXldeqINeZ16nXoNeV16ouIiwgImxlc3NvbiI6ICLXnteX15zXmdek15nXnSDXodeZ16HXnteQ15XXqiDXnteT15kg16TXotedINeV157XldeX16fXmdedINen15HXpteZ150g16LXnSDXnteZ15PXoiDXqNeS15nXqS4iLCAiZmxhZyI6ICLXk9eS15wt16nXntefLTY0OCJ9LCB7ImlkIjogNiwgInJvdW5kIjogMiwgIm5hbWUiOiAi16nXmdeg15XXmSDXnteh16TXqCDXkdeb16rXldeR16oiLCAid2hlcmUiOiAi17TXlNeX16nXkdeV158g16nXnNeZ17Q6INeU15vXqteV15HXqiDXoNeS157XqNeqINeR1r4vYWNjb3VudC83LiIsICJob3ciOiAi157Xqdeg15nXnSDXkdep15XXqNeqINeU15vXqteV15HXqiDXnNa+L2FjY291bnQvMSDXldeo15XXkNeZ150g15DXqiDXlNeX16nXkdeV158g16nXnCDXlNee16DXm9e015wuIiwgImZpeCI6ICLXlNee16LXqNeb16og16bXqNeZ15vXlCDXnNeR15PXldenINep15zXnteZINep157Xl9eV15HXqCDXnteV16rXqCDXnNeo15DXldeqINeQ16og15TXl9ep15HXldefLiIsICJsZXNzb24iOiAi15LXnSDXntei16jXm9eV16og15jXldeR15XXqiDXpteo15nXm9eV16og15zXkdeT15XXpyDXnteZINee15HXp9epINee15QuIiwgImZsYWciOiAi15PXktecLdeX16nXkdeV158tMjcxIn0sIHsiaWQiOiA3LCAicm91bmQiOiAyLCAibmFtZSI6ICLXoNeZ15fXldep15nXnSDXkdec15kg15TXkteR15zXlCIsICJ3aGVyZSI6ICLXtNeq15nXkdeqINeU16HXktef17Q6INen15XXkyDXkdefIDMg16HXpNeo15XXqiwg16jXnteWINep15vXnCDXlNeh16TXqNeV16og15bXlNeV16osINeV15DXmdefINeU15LXkdec15Qg16LXnCDXoNeZ16HXmdeV16DXldeqLiIsICJob3ciOiAi157XoNeh15nXnSAwMDAsIDExMSwgMjIy4oCmINei15MgNDQ0LiIsICJmaXgiOiAi16DXldei15zXmdedINeQ15fXqNeZIDMg16DXmdeh15nXldeg15XXqiDXqdeS15XXmdeZ150sINeV15zXkCDXm9eV16rXkdeZ150g16jXnteWINep16LXldeW16gg15zXpNeV16jXpteZ150uIiwgImxlc3NvbiI6ICLXnNeQINeR15XXl9eo15nXnSDXp9eV15Mg16fXnCDXnNeg15nXl9eV16kg15vXnteVIDExMTEg15DXlSAxMjM0LiIsICJmbGFnIjogIteT15LXnC3XoNeZ15fXldepLTQzMCJ9LCB7ImlkIjogOCwgInJvdW5kIjogMiwgIm5hbWUiOiAi16HXmdeh157XqiDXkdeo15nXqNeqINee15fXk9ecIiwgIndoZXJlIjogIte0157Xptec157Xldeq17QgKyDXtNee15PXqNeZ15vXmded17Qg4oaQIFN1cGVyQ2FtIDMwMDA6INeU157Xk9eo15nXmiDXm9eV16rXkSDXkNeqINeh15nXodee16og15TXntek16LXnC4iLCAiaG93IjogIteg15vXoNeh15nXnSDXnNee16bXnNee15XXqiDXotedIGFkbWluIC8gYWRtaW4uIiwgImZpeCI6ICLXnteX15zXmdek15nXnSDXkNeqINeh15nXodee16og15TXntek16LXnCDXnteZ15Mg15HXlNeq16fXoNeULiIsICJsZXNzb24iOiAi15vXqden15XXoNeZ150g16jXkNeV15jXqCDXkNeVINee16bXnNee15QsINee15fXnNeZ16TXmdedINeQ16og16HXmdeh157XqiDXlNee16TXotecLiIsICJmbGFnIjogIteT15LXnC3Xntem15zXnteULTg1NiJ9LCB7ImlkIjogOSwgInJvdW5kIjogMiwgIm5hbWUiOiAi16HXmdeh157XlCDXkden15XXkyDXlNee16fXldeoIiwgIndoZXJlIjogIte0157XoNeU15wg157Xoteo15vXqte0IOKGkCDXm9ek16rXldeoINe016fXldeTINee16fXldeo17Q6INeZ16kg15TXoteo15Qg16LXnSDXodeZ16HXnteUINeW157XoNeZ16ouIiwgImhvdyI6ICLXoNeb16DXodeZ150g15vXnteg15TXnCAvINeh15HXmdeR15XXnzIwMjYuIiwgImZpeCI6ICLXnNeQINeb15XXqteR15nXnSDXodeZ16HXnteQ15XXqiDXkdeq15XXmiDXp9eV15MsINeS150g15zXkCDXtNeW157XoNeZ16rXtC4iLCAibGVzc29uIjogIteh15nXodee15Qg15bXnteg15nXqiDXqdeg16nXm9eX15Qg15TXmdeQINeh15nXodee15Qg16nXnCDXm9eV15zXnS4iLCAiZmxhZyI6ICLXk9eS15wt16fXldeTLTE5MyJ9LCB7ImlkIjogMTAsICJyb3VuZCI6IDIsICJuYW1lIjogItep15vXl9eVINec15TXqteg16rXpyAo15TXmdeh15jXldeo15nXlCkiLCAid2hlcmUiOiAi15vXpNeq15XXqCDXtNeU15nXodeY15XXqNeZ15TXtCDXkdeT16TXk9ek1586INen15nXqdeV16gg15zXqtec15XXqdeZINeU16nXm9eoINep15wg157Xmdeo15Eg16nXoteV15Mg157Xl9eV15HXqNeqLiIsICJob3ciOiAi15zXldeX16bXmdedINei15wg15TXp9eZ16nXldeoINee15TXlNeZ16HXmNeV16jXmdeUINeV16DXm9eg16HXmdedINeb157Xmdeo15EuIiwgImZpeCI6ICLXnteq16DXqten15nXnSDXkdeh15XXoywg15XXl9eZ15HXldeoINem16jXmdeaINec15TXmdeS157XqCDXntei16bXnteVINeQ15fXqNeZINeW157XnyDXp9em16guIiwgImxlc3NvbiI6ICLXkdee15fXqdeRINee16nXldeq16Mg16rXnteZ15Mg157Xqteg16rXp9eZ150g15HXodeV16MuIiwgImZsYWciOiAi15PXktecLdeU15nXodeY15XXqNeZ15QtNjA0In1dfQ=="))));
+const HOLES=DATA.holes; // id, round, name, where, how, fix, lesson, flag
+const flagOf=id=>HOLES.find(h=>h.id===id).flag;
+const FIN={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
+const norm=s=>String(s).replace(/[֑-ׇ]/g,"").replace(/[ךםןףץ]/g,c=>FIN[c]).toLowerCase().replace(/[^a-zא-ת0-9]/g,"");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TEACHER_CODE="7319", ROUND2_CODE="2580";
+
+/* ---------- start screen ---------- */
+$("goTeam").onclick=()=>{$("s1").classList.add("hide");$("s2").classList.remove("hide")};
+$("goTeacher").onclick=()=>{$("s1").classList.add("hide");$("sT").classList.remove("hide");$("tin").focus()};
+let T={round:1,role:"black"};
+$("s2").addEventListener("click",e=>{const b=e.target.closest("[data-round]");if(!b)return;
+  if(b.dataset.round==="1"){T.round=1;$("s2").classList.add("hide");$("s3").classList.remove("hide")}
+  else{$("r2code").classList.remove("hide");$("r2in").focus()}});
+const r2ok=()=>{if($("r2in").value.trim()===ROUND2_CODE){T.round=2;$("s2").classList.add("hide");$("s3").classList.remove("hide")}else $("s2err").textContent="הקוד לא נכון. בקשו אותו מהמורה."};
+$("r2ok").onclick=r2ok;$("r2in").onkeydown=e=>{if(e.key==="Enter")r2ok()};
+$("s3").addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(!b)return;T.role=b.dataset.role;startTeam()});
+const tok=()=>{if($("tin").value.trim()===TEACHER_CODE)startTeacher();else $("terr").textContent="קוד שגוי."};
+$("tok").onclick=tok;$("tin").onkeydown=e=>{if(e.key==="Enter")tok()};
+
+/* ---------- the pretend bank websites ---------- */
+const DONUT='<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="56" rx="54" ry="30" fill="#e2a35b"/><ellipse cx="60" cy="50" rx="50" ry="26" fill="#ff8fb8"/><ellipse cx="60" cy="50" rx="16" ry="8" fill="#ffe0ec"/><g fill="#fff"><rect x="30" y="38" width="8" height="3" rx="1.5" transform="rotate(-20 34 39)"/><rect x="80" y="40" width="8" height="3" rx="1.5" transform="rotate(25 84 41)"/><rect x="50" y="62" width="8" height="3" rx="1.5"/><rect x="74" y="58" width="8" height="3" rx="1.5" transform="rotate(-35 78 59)"/></g><g fill="#ffd34d"><rect x="40" y="58" width="8" height="3" rx="1.5" transform="rotate(30 44 59)"/><rect x="62" y="34" width="8" height="3" rx="1.5"/></g></svg>';
+const nav1='<nav class="snav"><a data-go="/">דף הבית</a><a data-go="/about">אודות</a><a data-go="/team">הצוות</a><a data-go="/blog">הבלוג של המנהלת</a><a data-go="/files">מסמכים</a><a data-go="/login">כניסת עובדים</a><a data-go="/vault">הכספת</a></nav>';
+const nav2='<nav class="snav"><a data-go="/">ראשי</a><a data-go="/account/7">החשבון שלי</a><a data-go="/safebox">תיבת הסגן</a><a data-go="/cameras">מצלמות</a><a data-go="/admin">מנהל מערכת</a><a data-go="/payroll">תלושי שכר</a><a data-go="/manuals">מדריכים</a></nav>';
+const flagBox=id=>`<div class="sflag">פריצה הצליחה! הדגל שלכם:<b>${esc(flagOf(id))}</b>העתיקו אותו ומסרו למורה.</div>`;
+const OFFICE=`<svg viewBox="0 0 640 330" style="width:100%;max-width:640px;border-radius:14px;display:block" role="img" aria-label="תמונה מהמשרד: רונית ליד המחשב, ועל המסך פתק צהוב">
+<rect width="640" height="330" fill="#f8e7ef"/><rect x="0" y="250" width="640" height="80" fill="#c99a6b"/><rect x="0" y="244" width="640" height="10" fill="#a87a4f"/>
+<rect x="420" y="40" width="160" height="110" rx="8" fill="#fff" stroke="#e0c3d2" stroke-width="4"/><text x="500" y="100" text-anchor="middle" font-size="18" fill="#d6457a" font-family="Arial">עובדת החודש</text>
+<rect x="170" y="80" width="250" height="160" rx="12" fill="#2b2640"/><rect x="182" y="92" width="226" height="130" rx="6" fill="#8fd3ff"/><rect x="280" y="240" width="30" height="16" fill="#2b2640"/><rect x="250" y="252" width="90" height="8" rx="4" fill="#2b2640"/>
+<g transform="rotate(-6 386 120)"><rect x="352" y="98" width="70" height="56" fill="#ffe66b"/><text x="387" y="120" text-anchor="middle" font-size="12" fill="#333" font-family="Arial">הסיסמה שלי:</text><text x="387" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#333" font-family="Arial">ורד2024</text></g>
+<circle cx="110" cy="150" r="36" fill="#f2c7a5"/><path d="M74 140c0-30 72-34 72 0v-6c0-28-72-28-72 6z" fill="#6b3b2a"/><rect x="72" y="186" width="76" height="66" rx="26" fill="#d6457a"/>
+<rect x="500" y="215" width="34" height="36" rx="6" fill="#fff"/><path d="M534 225c14 0 14 16 0 16" fill="none" stroke="#fff" stroke-width="5"/>
+<rect x="40" y="226" width="36" height="26" fill="#7a5537"/><circle cx="58" cy="210" r="22" fill="#5fae6e"/></svg>`;
+
+const R1={
+ host:"www.sufgabank.donut",
+ history:["/","/about","/files","/login"],
+ pages:{
+  "/":()=>({title:"בנק הסופגניות",html:`${nav1}<div class="shero">${DONUT}<div><h1>בנק הסופגניות</h1><p>הבנק הכי מתוק בעיר! שומרים לכם על הסופגניות מאז 1998.</p></div></div>
+   <h2>למה לבחור בנו?</h2><div class="scards"><div class="scard"><b>כספת מתוקה</b><p>הכספת שלנו נעולה בקוד סודי ביותר.</p></div><div class="scard"><b>צוות חם</b><p>הכירו את העובדים שלנו בעמוד הצוות.</p></div><div class="scard"><b>חדשות</b><p>השבוע: סופגניות פיסטוק בכל הסניפים!</p></div></div>
+   <p style="margin-top:28px">כל הזכויות שמורות לבנק הסופגניות.</p>
+   <p style="color:#ffffff">תזכורת לדני: הסיסמה הזמנית שלך לכניסת עובדים היא קצפת77. לא לספר לאף אחד!</p>`}),
+  "/about":()=>({title:"אודות",html:`${nav1}<h1>אודות הבנק</h1><p>בנק הסופגניות נוסד כדי שלכל ילד תהיה סופגניה בחנוכה. היום אנחנו שומרים יותר ממיליון סופגניות!</p><h2>תמונה מהמשרד</h2>${OFFICE}<p class="small">רונית, הקופאית שלנו, בעמדת העבודה שלה. היא עובדת החודש!</p>`}),
+  "/team":()=>({title:"הצוות",html:`${nav1}<h1>הצוות שלנו</h1><div class="scards"><div class="scard"><b>מירב</b><p>מנהלת הסניף. אוהבת כלבים וסופגניות ריבה.</p></div><div class="scard"><b>דני</b><p>פקיד חדש. התחיל לעבוד החודש.</p></div><div class="scard"><b>רונית</b><p>קופאית. עובדת החודש!</p></div><div class="scard"><b>יוסי</b><p>שומר. עובד בבנק כבר 20 שנה.</p></div></div><p style="margin-top:16px">לעובדים: שם המשתמש לכניסה הוא השם הפרטי שלכם.</p>`}),
+  "/blog":()=>({title:"הבלוג של מירב",html:`${nav1}<h1>הבלוג של מירב</h1><div class="scard" style="margin-bottom:12px"><b>יום הולדת שמח!</b><p>היום שוקו, הכלב המתוק שלי, חגג 5! קניתי לו עוגה מיוחדת לכלבים. אין עליו!</p><span class="small">פורסם לפני שבוע</span></div><div class="scard" style="margin-bottom:12px"><b>טעם חדש</b><p>השנה אנחנו מוכרים סופגניות פיסטוק. ריבה זה עדיין הכי טעים בעיניי.</p><span class="small">פורסם לפני שבועיים</span></div><div class="scard"><b>טיפ לחנוכה</b><p>לא לשכוח להדליק את השמש ראשון!</p><span class="small">פורסם לפני חודש</span></div>`}),
+  "/login":()=>({title:"כניסת עובדים",html:`${nav1}<h1>כניסת עובדים</h1><form class="sform" data-act="login1"><label>שם משתמש<input name="u" autocomplete="off"></label><label>סיסמה<input name="p" autocomplete="off"></label><button>כניסה</button><div class="smsg"></div></form><a data-go="/reset">שכחתי סיסמה</a>`,comment:"עיצוב: גרסה 3"}),
+  "/reset":()=>({title:"שחזור סיסמה",html:`${nav1}<h1>שחזור סיסמה</h1><form class="sform" data-act="reset1"><label>שם משתמש<input name="u" autocomplete="off"></label><button>המשך</button><div class="smsg"></div></form>`}),
+  "/files":()=>({title:"מסמכים",html:`${nav1}<h1>מסמכים לציבור</h1><div class="slist"><a data-go="/files/prices.txt">prices.txt</a><a data-go="/files/rules.txt">rules.txt</a><a data-go="/files/backup_old.txt">backup_old.txt</a><a data-go="/files/vault_secret.txt">vault_secret.txt</a></div>`}),
+  "/files/prices.txt":()=>({title:"prices.txt",html:`${nav1}<div class="sfile">מחירון סופגניות:\nריבה – 5 מטבעות\nשוקולד – 6 מטבעות\nפיסטוק – 8 מטבעות</div>`}),
+  "/files/rules.txt":()=>({title:"rules.txt",html:`${nav1}<div class="sfile">תקנון הבנק:\n1. אסור לאכול סופגניות של לקוחות.\n2. הכספת נפתחת רק עם הקוד הסודי.\n3. אבקת סוכר מנקים בסוף כל יום.</div>`}),
+  "/files/backup_old.txt":()=>({title:"backup_old.txt",html:`${nav1}<div class="sfile">גיבוי ישן מ־2019 – לא למחוק!\n\nמשתמש: יוסי\nסיסמה: שומר123\n\n(אף פעם לא החלפתי את הסיסמה הזאת...)</div>`}),
+  "/files/vault_secret.txt":()=>({title:"vault_secret.txt",html:`${nav1}<div class="sfile">הקוד של הכספת מוצפן בצופן הכי חזק בעולם.\nאף אחד לא יצליח לפענח אותו!\n\nתטז חנצרג בהק בסטב גבק\n\n(הוצפן בשיטה של שליט רומאי מפורסם)</div>`}),
+  "/vault":()=>({title:"הכספת",html:`${nav1}<h1>הכספת</h1><p>הקישו את הקוד הסודי (3 ספרות).</p><form class="sform" data-act="vault"><input name="c" inputmode="numeric" aria-label="קוד הכספת" autocomplete="off"><button>פתיחה</button><div class="smsg"></div></form>`})
+ }
+};
+const ACCOUNTS={1:["מנכ״ל הבנק","1,000,000 סופגניות"],2:["סבתא רחל","12 סופגניות"],3:["מועדון הכדורגל","340 סופגניות"],4:["גן פרפר","55 סופגניות"],5:["מאפיית שמחה","2,400 סופגניות"],6:["יוסי השומר","8 סופגניות"],7:["מתמחה (זה אתם!)","3 סופגניות"]};
+let pinTries=0;
+const R2={
+ host:"intranet.sufgabank.donut",
+ history:["/manuals","/payroll?session=merav-8842","/cameras","/account/7","/"],
+ pages:{
+  "/":()=>({title:"המערכת הפנימית",html:`${nav2}<div class="shero">${DONUT}<div><h1>המערכת הפנימית</h1><p>מחשב עמדה 3. מחוברים כ: <b>מתמחה</b> (חשבון מספר 7).</p></div></div><p>ברוכים הבאים למערכת של עובדי בנק הסופגניות. השתמשו בתפריט למעלה.</p><p class="small">תזכורת: מחשב העמדה הזה משותף לכמה עובדים.</p>`}),
+  "/safebox":()=>({title:"תיבת הסגן",html:`${nav2}<h1>תיבת הכספת של סגן המנהלת</h1><p>הקישו קוד בן 3 ספרות.</p><form class="sform" data-act="pin"><input name="c" inputmode="numeric" aria-label="קוד התיבה" autocomplete="off"><button>פתיחה</button><div class="smsg">${pinTries?"ניסיונות שגויים: "+pinTries+" (אין הגבלה)":""}</div></form><p class="small">רמז לסגן השכחן: כל שלוש הספרות זהות.</p>`}),
+  "/cameras":()=>({title:"מצלמות אבטחה",html:`${nav2}<h1>SuperCam 3000</h1><p>מערכת מצלמות האבטחה של הבנק. הותקנה ב־2015 ולא שונתה מאז.</p><form class="sform" data-act="cam"><label>שם משתמש<input name="u" autocomplete="off" style="direction:ltr"></label><label>סיסמה<input name="p" autocomplete="off" style="direction:ltr"></label><button>כניסה</button><div class="smsg"></div></form>`}),
+  "/manuals":()=>({title:"מדריכים",html:`${nav2}<h1>מדריכים</h1><div class="slist"><a data-go="/manuals/coffee">מכונת הקפה</a><a data-go="/manuals/supercam">SuperCam 3000</a><a data-go="/manuals/emergency">נוהל חירום</a></div>`}),
+  "/manuals/coffee":()=>({title:"מכונת הקפה",html:`${nav2}<div class="sfile">מכונת הקפה:\nלוחצים על הכפתור הגדול.\nלא לשים בה סופגניות.</div>`}),
+  "/manuals/supercam":()=>({title:"SuperCam 3000",html:`${nav2}<div class="sfile">מדריך התקנה – SuperCam 3000\n\n1. מחברים את המצלמות לחשמל.\n2. נכנסים למערכת עם הפרטים של המפעל:\n   שם משתמש: admin\n   סיסמה: admin\n3. חשוב מאוד: החליפו את הסיסמה מיד אחרי ההתקנה!</div>`}),
+  "/manuals/emergency":()=>({title:"נוהל חירום",html:`${nav2}<div class="sfile">נוהל חירום:\nאם נגמרו הסופגניות – לא להיכנס לפאניקה.\nמתקשרים למאפיית שמחה.</div>`}),
+  "/admin":()=>({title:"מנהל מערכת",html:`${nav2}<h1>כניסת מנהל מערכת</h1><form class="sform" data-act="admin"><label>שם משתמש<input name="u" autocomplete="off"></label><label>סיסמה<input name="p" autocomplete="off"></label><button>כניסה</button><div class="smsg"></div></form>`,comment:"דני: שמתי למנהל המערכת סיסמה זמנית. משתמש: מנהל, סיסמה: סביבון2026. לזכור למחוק את ההערה הזאת!"}),
+  "/payroll":q=>{
+    if(q==="session=merav-8842")return{title:"תלושי שכר",html:`${nav2}<h1>תלושי שכר</h1><p>שלום מירב! את מחוברת (החיבור נשמר מהפעם הקודמת).</p>${flagBox(10)}<div class="scards"><div class="scard"><b>מירב</b><p>200 סופגניות בחודש</p></div><div class="scard"><b>יוסי</b><p>120 סופגניות בחודש</p></div><div class="scard"><b>דני</b><p>90 סופגניות בחודש</p></div></div>`};
+    return{title:"תלושי שכר",html:`${nav2}<h1>תלושי שכר</h1><p>הדף הזה רק למנהלת הסניף. התחברו כדי להמשיך.</p><form class="sform" data-act="payroll"><label>שם משתמש<input name="u" autocomplete="off"></label><label>סיסמה<input name="p" autocomplete="off"></label><button>כניסה</button><div class="smsg"></div></form>`}}
+ },
+ dynamic:p=>{const m=p.match(/^\/account\/(\d+)$/);if(!m)return null;const a=ACCOUNTS[+m[1]];
+   if(!a)return{title:"שגיאה",html:`${nav2}<h1>חשבון לא קיים</h1><p>אין חשבון עם המספר הזה.</p>`};
+   return{title:"חשבון "+m[1],html:`${nav2}<h1>חשבון מספר ${m[1]}</h1><div class="scard"><p><b>בעל החשבון:</b> ${a[0]}</p><p><b>יתרה:</b> ${a[1]}</p></div>${m[1]==="1"?`<p style="margin-top:12px">אזהרה: רק המנכ״ל אמור לראות את הדף הזה.</p>${flagBox(6)}`:""}`}}
+};
+
+/* ---------- pretend browser ---------- */
+let site,cur="/",back=[],visited=[],srcMode=false;
+const SITE=()=>T.round===1?R1:R2;
+function parse(raw){let s=raw.trim().replace(/^https?:\/\//,"");const h=SITE().host;if(s.startsWith(h))s=s.slice(h.length);if(!s.startsWith("/"))s="/"+s;return s.replace(/\/+$/,"")||"/"}
+function pageFor(path){const [p,q]=path.split("?");const S=SITE();const f=S.pages[p];if(f)return f(q);const d=S.dynamic&&S.dynamic(p);if(d)return d;
+  return{title:"404",html:`${T.round===1?nav1:nav2}<h1>404</h1><p>הדף ${esc(p)} לא נמצא.</p>`}}
+function go(path,push=true){if(push&&path!==cur)back.push(cur);cur=path;srcMode=false;if(!visited.includes(path))visited.push(path);draw()}
+function draw(){const p=pageFor(cur);$("addr").value=SITE().host+cur;
+  if(srcMode){const lines=esc(p.html.replace(/></g,">\n<")).split("\n");
+    $("view").innerHTML=`<pre class="src">&lt;html&gt;\n&lt;head&gt;&lt;title&gt;${esc(p.title)}&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;\n${p.comment?`<span class="cm">&lt;!-- ${esc(p.comment)} --&gt;</span>\n`:""}${lines.join("\n")}\n&lt;/body&gt;\n&lt;/html&gt;</pre>`;$("bSrc").textContent="חזרה לדף";}
+  else{$("view").innerHTML=p.html;$("bSrc").textContent="קוד מקור"}}
+$("view").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();go(a.dataset.go)}});
+$("bGo").onclick=()=>go(parse($("addr").value));
+$("addr").onkeydown=e=>{if(e.key==="Enter")go(parse($("addr").value))};
+$("bBack").onclick=()=>{if(back.length){cur=back.pop();srcMode=false;draw()}};
+$("bHome").onclick=()=>go("/");
+$("bSrc").onclick=()=>{srcMode=!srcMode;draw()};
+$("bHist").onclick=()=>{const h=$("hist");if(!h.classList.contains("hide")){h.classList.add("hide");return}
+  const list=[...visited].reverse().concat(SITE().history.filter(x=>!visited.includes(x)));
+  h.innerHTML=`<b style="display:block;margin-bottom:6px">היסטוריית גלישה במחשב הזה</b>`+list.map(x=>`<a data-h="${esc(x)}"><span class="t">${esc(pageFor(x).title)}</span>${esc(SITE().host+x)}</a>`).join("");h.classList.remove("hide")};
+$("hist").addEventListener("click",e=>{const a=e.target.closest("[data-h]");if(a){$("hist").classList.add("hide");go(a.dataset.h)}});
+document.addEventListener("click",e=>{if(!e.target.closest("#hist")&&e.target.id!=="bHist")$("hist").classList.add("hide")});
+
+const ok=(f,html)=>{const v=$("view");v.innerHTML=`${T.round===1?nav1:nav2}${html}`};
+$("view").addEventListener("submit",e=>{e.preventDefault();const f=e.target,act=f.dataset.act,g=n=>(f.elements[n]?.value||"").trim(),msg=t=>{f.querySelector(".smsg").textContent=t};
+  const u=norm(g("u")),p=g("p");
+  if(act==="login1"){
+    const users={[norm("דני")]:["קצפת77",1,"דני"],[norm("רונית")]:["ורד2024",2,"רונית"],[norm("יוסי")]:["שומר123",5,"יוסי"]};
+    const x=users[u];
+    if(x&&norm(p)===norm(x[0]))ok(f,`<h1>שלום ${x[2]}!</h1><p>נכנסת לאזור העובדים.</p>${flagBox(x[1])}`);
+    else msg(u===norm("מירב")?"סיסמה שגויה. (מירב, את תמיד יכולה לשחזר סיסמה)":"שם משתמש או סיסמה שגויים.");
+  }
+  if(act==="reset1"){
+    if(u===norm("מירב")){f.outerHTML=`<form class="sform" data-act="reset2"><p><b>שאלת אבטחה של מירב:</b><br>מה השם של חיית המחמד שלך?</p><input name="a" autocomplete="off" aria-label="תשובה"><button>אישור</button><div class="smsg"></div></form>`}
+    else msg(u?"רק המנהלת יכולה לשחזר סיסמה דרך האתר.":"כתבו שם משתמש.");
+  }
+  if(act==="reset2"){if(norm(g("a"))===norm("שוקו"))ok(f,`<h1>שלום מירב!</h1><p>הסיסמה אופסה ונכנסת לחשבון המנהלת.</p>${flagBox(3)}`);else msg("תשובה שגויה.")}
+  if(act==="vault"){if(g("c").replace(/\D/g,"")==="739")ok(f,`<h1>הכספת נפתחה!</h1><p>בפנים: 10,000 סופגניות ריבה.</p>${flagBox(4)}`);else msg("קוד שגוי.")}
+  if(act==="pin"){if(g("c").replace(/\D/g,"")==="444"){pinTries=0;ok(f,`<h1>התיבה נפתחה!</h1><p>בפנים: מפתח זהב לסופגניות.</p>${flagBox(7)}`)}else{pinTries++;msg("קוד שגוי. ניסיונות שגויים: "+pinTries+" (אין הגבלה)")}}
+  if(act==="cam"){if(u==="admin"&&p.toLowerCase()==="admin")ok(f,`<h1>SuperCam 3000</h1>${flagBox(8)}<div class="scards"><div class="scard"><b>מצלמה 1: הכניסה</b><p>שקט. אף אחד לא נכנס.</p></div><div class="scard"><b>מצלמה 2: הכספת</b><p>יוסי ישן על הכיסא.</p></div><div class="scard"><b>מצלמה 3: המטבח</b><p>מישהו אוכל סופגניה...</p></div></div>`);else msg("שם משתמש או סיסמה שגויים.")}
+  if(act==="admin"){if(u===norm("מנהל")&&norm(p)===norm("סביבון2026"))ok(f,`<h1>שלום מנהל המערכת!</h1><p>יש לך שליטה מלאה על כל המחשבים בבנק.</p>${flagBox(9)}`);else msg("שם משתמש או סיסמה שגויים.")}
+  if(act==="payroll")msg("שם משתמש או סיסמה שגויים.");
+});
+
+function startTeam(){
+  $("startScreen").classList.add("hide");$("teamScreen").classList.remove("hide");
+  const n=HOLES.filter(h=>h.round===T.round).length;
+  $("rolePanel").className="panel "+T.role;
+  $("rolePanel").innerHTML=T.role==="black"?`<span class="chip b">כובעים שחורים · סבב ${T.round}</span><h2 style="margin-top:10px">המשימה: לפרוץ!</h2>
+   <p>באתר מסתתרים <b>${n} חורי אבטחה</b>. כל חור שתנצלו נותן לכם <b>דגל</b>. מסרו כל דגל למורה מיד. כל דגל שווה 10 נקודות.</p>
+   <p><b>מהרו!</b> אם הכובעים הלבנים ידווחו על החור לפניכם, הוא ייסגר והדגל לא ייחשב.</p>
+   <h3 style="font-size:20px;margin-top:12px">טריקים של האקרים</h3><ul><li>קראו כל דף ביסודיות, גם את הקטנים.</li><li>בחרו את כל הטקסט בדף (Ctrl+A).</li><li>שנו דברים בשורת הכתובת.</li><li>הציצו בקוד המקור ובהיסטוריה.</li><li>זוכרים את הצפנים מהשיעור?</li><li>מידע אישי של עובדים יכול לעזור.</li></ul>
+   <label for="notes"><b>הדגלים שמצאנו</b></label><textarea id="notes" placeholder="כתבו כאן כל דגל שמצאתם"></textarea>`
+  :`<span class="chip w">כובעים לבנים · סבב ${T.round}</span><h2 style="margin-top:10px">המשימה: לגלות ולתקן!</h2>
+   <p>באתר מסתתרים <b>${n} חורי אבטחה</b>. מצאו אותם וכתבו דו״ח לכל חור. דו״ח טוב שווה עד 10 נקודות:</p>
+   <ul><li><b>איפה</b> החור? באיזה דף? (3 נק׳)</li><li><b>למה</b> הוא מסוכן? מה פורץ יכול לעשות? (3 נק׳)</li><li><b>איך</b> מתקנים אותו? (4 נק׳)</li></ul>
+   <p><b>כל דו״ח שהמורה מאשרת סוגר את החור</b>, והכובעים השחורים כבר לא יכולים לקבל עליו נקודות!</p>
+   <h3 style="font-size:20px;margin-top:12px">שאלות של בודק אבטחה</h3><ul><li>יש כאן מידע שלא אמור להיות גלוי?</li><li>הסיסמאות חזקות? איפה הן כתובות?</li><li>מה יקרה אם אשנה את הכתובת?</li><li>מה רואים בקוד המקור ובהיסטוריה?</li></ul>
+   <label for="notes"><b>טיוטת דו״ח</b></label><textarea id="notes" placeholder="איפה? למה מסוכן? איך מתקנים?"></textarea><p class="tiny">כשהדו״ח מוכן, קראו למורה או מלאו טופס דו״ח.</p>`;
+  go("/",false);
+}
+
+/* ---------- teacher board ---------- */
+const KEY="donut-hack-teacher";
+const fresh=()=>({names:["קבוצה א","קבוצה ב"],round:1,score:[0,0],holes:{},log:[],timer:{left:18*60,running:false,at:0},reveal:false});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.score)S={...fresh(),...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const blackTeam=r=>r===1?0:1, whiteTeam=r=>r===1?1:0;
+const hs=id=>S.holes[id]||(S.holes[id]={ex:false,pa:false,wp:0});
+const now=()=>new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+const addLog=t=>{S.log.unshift(now()+" · "+t);S.log=S.log.slice(0,80)};
+let tab="ctl";
+
+function startTeacher(){$("startScreen").classList.add("hide");$("teacherScreen").classList.remove("hide");renderT()}
+$("tr1").onclick=()=>{S.round=1;save();renderT()};$("tr2").onclick=()=>{S.round=2;save();renderT()};
+$("ttabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;renderT()}});
+
+function scoreHTML(edit){
+  const r=S.round,b=blackTeam(r),w=whiteTeam(r);
+  const box=(i,cls,lbl)=>`<div class="sc ${cls}"><div>${edit?`<input data-name="${i}" value="${esc(S.names[i])}" aria-label="שם הקבוצה">`:`<b class="big">${esc(S.names[i])}</b>`}<div class="tiny">${lbl} בסבב ${r}</div></div><span class="n">${S.score[i]}</span></div>`;
+  return `<div class="score">${box(b,"b","כובעים שחורים")}${box(w,"w","כובעים לבנים")}</div>`;
+}
+function ctlHTML(){
+  const r=S.round,hl=HOLES.filter(h=>h.round===r);
+  return scoreHTML(true)+`<div class="ctl"><div>
+  <div class="box"><h2>דגל מהכובעים השחורים</h2><div class="row" style="justify-content:flex-start"><input id="flagIn" placeholder="דגל-..." aria-label="דגל" style="flex:1 1 200px"><button class="gold" id="flagOk">בדיקה</button></div><p class="fb" id="flagFb" role="status"></p></div>
+  <div class="box"><h2>קודים</h2><p style="margin:0">קוד לסבב 2 במחשבי הקבוצות: <b>${ROUND2_CODE}</b></p><p class="tiny" style="margin:6px 0 0">בסבב 1 ${esc(S.names[0])} הם הכובעים השחורים. בסבב 2 מתחלפים.</p></div>
+  <div class="box"><h2>יומן</h2><ol class="log">${S.log.map(l=>`<li>${esc(l)}</li>`).join("")||"<li>עוד לא קרה כלום.</li>"}</ol>
+  <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="red" id="resetAll">איפוס כל המשחק</button></div></div>
+  </div><div>${hl.map(h=>{const x=hs(h.id);return `<div class="hole ${x.pa?"pa":x.ex?"ex":""}">
+   <div class="row" style="justify-content:space-between"><h3>חור ${h.id}: ${esc(h.name)}</h3><span class="st">${x.pa?"תוקן ע״י הלבנים (+"+x.wp+")":x.ex?"נפרץ ע״י השחורים":"פתוח"}${x.ex&&x.pa?" · נפרץ קודם":""}</span></div>
+   <details><summary>פתרון למורה</summary><div class="key"><p><b>איפה:</b> ${esc(h.where)}</p><p><b>איך פורצים:</b> ${esc(h.how)}</p><p><b>תיקון:</b> ${esc(h.fix)}</p><p><b>דגל:</b> ${esc(h.flag)}</p></div></details>
+   ${x.pa?`<button data-undo="${h.id}">ביטול האישור</button>`:`<div class="checks"><label><input type="checkbox" data-c="3" data-h="${h.id}">איפה (3)</label><label><input type="checkbox" data-c="3" data-h="${h.id}">למה מסוכן (3)</label><label><input type="checkbox" data-c="4" data-h="${h.id}">איך מתקנים (4)</label></div><button class="sky" data-patch="${h.id}">אישור הדו״ח וסגירת החור</button>`}
+   ${x.ex?` <button data-unex="${h.id}">ביטול הדגל</button>`:""}</div>`}).join("")}</div></div>`;
+}
+function boardHTML(){
+  const hl=HOLES.filter(h=>h.round===S.round);
+  return scoreHTML(false)+`<div class="board">${hl.map((h,i)=>{const x=hs(h.id);return `<div class="tile ${x.pa?"pa":x.ex?"ex":""}"><span class="num">${i+1}</span>${S.reveal?esc(h.name)+"<br>":""}${x.pa?"תוקן":x.ex?"נפרץ":"פתוח"}</div>`}).join("")}</div>
+  <div class="row" style="margin-top:18px"><button id="reveal">${S.reveal?"הסתרת שמות החורים":"חשיפת שמות החורים (לסוף הסבב)"}</button></div>`;
+}
+const RULES=`<div class="box rules big"><h2 style="font-size:36px;color:var(--gold)">חוקי התחרות</h2><ol>
+<li>שני סבבים. בכל סבב קבוצה אחת היא <b>הכובעים השחורים</b> והשנייה <b>הכובעים הלבנים</b>. בהפסקה מתחלפים.</li>
+<li><b>כובעים שחורים:</b> פורצים לבנק ומוצאים דגלים. כל דגל שמוסרים למורה = 10 נקודות.</li>
+<li><b>כובעים לבנים:</b> מוצאים חורי אבטחה וכותבים דו״ח: איפה (3), למה מסוכן (3), איך מתקנים (4).</li>
+<li>דו״ח שהמורה מאשרת <b>סוגר את החור</b>. דגל של חור סגור = 0 נקודות.</li>
+<li>עובדים רק בתוך הדפדפן של המשחק, ורק על המחשבים של הקבוצה שלכם.</li>
+<li>בעולם האמיתי, פריצה למחשבים של אחרים <b>אסורה בחוק</b>. האקרים לבנים אמיתיים מקבלים רשות, ואפילו משכורת, כדי למצוא חורים ולדווח עליהם.</li></ol></div>`;
+function printHTML(){
+  const form=n=>`<div class="form"><h3>דו״ח אבטחה – הכובעים הלבנים · דו״ח מספר ____</h3><p>שם הקבוצה:</p><div class="ln"></div><p>איפה מצאנו את החור? (באיזה דף, מה ראינו)</p><div class="ln"></div><div class="ln"></div><p>למה זה מסוכן? מה פורץ יכול לעשות?</p><div class="ln"></div><div class="ln"></div><p>איך מתקנים את זה?</p><div class="ln"></div><div class="ln"></div></div>`;
+  return `<div class="box"><p style="margin:0 0 10px">טופס דו״ח לכובעים הלבנים, 4 לכל הדפסה (מומלץ להדפיס 3 עותקים לכל קבוצה). ההדפסה עובדת כשהקובץ פתוח מהמחשב.</p><button class="gold" id="doPrint">הדפסה</button></div><div id="printArea">${[1,2,3,4].map(form).join("")}</div>`;
+}
+function wrapHTML(){
+  return `<div class="box big"><h2 style="font-size:32px;color:var(--gold)">שאלות לשיחת סיכום</h2><ul><li>איזה חור הכי הפתיע אתכם?</li><li>מה היה יותר קשה: לפרוץ או להסביר איך מתקנים?</li><li>מה ההבדל בין האקר לבן להאקר שחור בעולם האמיתי?</li><li>מה תעשו כבר היום כדי לשמור על החשבונות שלכם?</li></ul></div>
+  <div class="box"><h2>מה למדנו מכל חור</h2><table class="t"><thead><tr><th>חור</th><th>מה קרה</th><th>מה עושים בבית</th></tr></thead><tbody>${HOLES.map(h=>`<tr><td>${h.id}. ${esc(h.name)}</td><td>${esc(h.where)}</td><td>${esc(h.lesson)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderT(){
+  $("tr1").className=S.round===1?"gold":"";$("tr2").className=S.round===2?"gold":"";
+  [...$("ttabs").children].forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  $("tabArea").innerHTML=tab==="ctl"?ctlHTML():tab==="board"?boardHTML():tab==="rules"?RULES:tab==="print"?printHTML():wrapHTML();
+  tick();
+}
+$("tabArea").addEventListener("change",e=>{const i=e.target.dataset.name;if(i!==undefined){S.names[+i]=e.target.value.trim()||S.names[+i];save()}});
+$("tabArea").addEventListener("click",e=>{
+  const t=e.target;
+  if(t.id==="flagOk")checkFlag();
+  if(t.id==="reveal"){S.reveal=!S.reveal;save();renderT()}
+  if(t.id==="doPrint"){try{window.print()}catch(err){}}
+  if(t.dataset.patch){const id=+t.dataset.patch,pts=[...document.querySelectorAll(`input[data-h="${id}"]:checked`)].reduce((a,c)=>a+ +c.dataset.c,0);
+    if(!pts){alertFb("סמנו לפחות חלק אחד בדו״ח לפני האישור.");return}
+    const x=hs(id);x.pa=true;x.wp=pts;S.score[whiteTeam(S.round)]+=pts;addLog(`${S.names[whiteTeam(S.round)]} דיווחו על חור ${id} (+${pts}). החור נסגר.`);save();renderT()}
+  if(t.dataset.undo){const id=+t.dataset.undo,x=hs(id);S.score[whiteTeam(S.round)]-=x.wp;addLog(`בוטל הדו״ח על חור ${id} (−${x.wp}).`);x.pa=false;x.wp=0;save();renderT()}
+  if(t.dataset.unex){const id=+t.dataset.unex,x=hs(id);S.score[blackTeam(S.round)]-=10;x.ex=false;addLog(`בוטל הדגל של חור ${id} (−10).`);save();renderT()}
+  if(t.id==="resetAll"){if(t.dataset.arm){S=fresh();save();renderT()}else{t.dataset.arm="1";t.textContent="בטוחים? לחצו שוב";setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent="איפוס כל המשחק"}},3000)}}
+});
+$("tabArea").addEventListener("keydown",e=>{if(e.target.id==="flagIn"&&e.key==="Enter")checkFlag()});
+function alertFb(t,good){const f=$("flagFb");if(f){f.className="fb "+(good?"ok":"bad");f.textContent=t}}
+function checkFlag(){
+  const v=norm($("flagIn").value);if(!v)return;
+  const h=HOLES.find(x=>norm(x.flag)===v);
+  if(!h)return alertFb("הדגל לא נכון. בדקו שהעתקתם אותו בדיוק.");
+  if(h.round!==S.round)return alertFb(`זה דגל מסבב ${h.round}. החליפו סבב למעלה אם צריך.`);
+  const x=hs(h.id),b=blackTeam(S.round);
+  if(x.ex)return alertFb(`הדגל של חור ${h.id} כבר נמסר.`);
+  if(x.pa){addLog(`${S.names[b]} מסרו דגל של חור ${h.id}, אבל הוא כבר תוקן (0).`);save();renderT();return alertFb(`אוי! הכובעים הלבנים כבר תיקנו את חור ${h.id}. 0 נקודות.`)}
+  x.ex=true;S.score[b]+=10;addLog(`${S.names[b]} פרצו את חור ${h.id}: ${h.name} (+10).`);save();renderT();alertFb(`נכון! חור ${h.id}: ${h.name}. +10 ל${S.names[b]}.`,true);
+}
+/* timer */
+function left(){const t=S.timer;return t.running?Math.max(0,t.left-(Date.now()-t.at)/1000):t.left}
+function tick(){const l=left(),c=$("clock");c.textContent=String(Math.floor(l/60)).padStart(2,"0")+":"+String(Math.floor(l%60)).padStart(2,"0");c.classList.toggle("low",l<120);$("cStart").textContent=S.timer.running?"עצירה":"הפעלה";if(S.timer.running&&l<=0){S.timer.running=false;S.timer.left=0;addLog("הזמן של הסבב נגמר!");save();if(tab==="ctl")renderT()}}
+$("cStart").onclick=()=>{const t=S.timer;if(t.running){t.left=left();t.running=false}else{t.at=Date.now();t.running=true}save();tick()};
+$("cReset").onclick=()=>{S.timer={left:(+$("cMin").value||18)*60,running:false,at:0};save();tick()};
+setInterval(()=>{if(!$("teacherScreen").classList.contains("hide"))tick()},500);
+}
+</script>
+</body>
+</html>
